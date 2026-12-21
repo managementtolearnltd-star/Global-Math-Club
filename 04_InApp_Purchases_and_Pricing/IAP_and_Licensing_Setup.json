@@ -1,0 +1,45 @@
+{
+  "subscription_group_name": "Global Math Club Pro",
+  "in_app_purchases": [
+    {
+      "reference_name": "Home Practice Pro Monthly",
+      "product_id": "com.globalmathclub.pro.monthly",
+      "type": "Auto-Renewable Subscription",
+      "duration": "1 Month",
+      "price_usd": 11.99,
+      "free_trial": "7 Days",
+      "family_sharing": true,
+      "description": "Unlimited daily Global Method puzzles, step-by-step video walkthroughs, and up to 3 child profiles."
+    },
+    {
+      "reference_name": "Home Practice Pro Annual",
+      "product_id": "com.globalmathclub.pro.annual",
+      "type": "Auto-Renewable Subscription",
+      "duration": "1 Year",
+      "price_usd": 89.99,
+      "free_trial": "14 Days",
+      "family_sharing": true,
+      "description": "Save 37% with annual billing. Full access to Singapore, Chinese & Western visual math tracks plus seasonal Olympiad entry."
+    },
+    {
+      "reference_name": "Seasonal Olympiad Pass",
+      "product_id": "com.globalmathclub.olympiad.pass",
+      "type": "Non-Consumable",
+      "price_usd": 12.99,
+      "family_sharing": false,
+      "description": "Official entry ticket for one student into the upcoming Global Math Club International Relay & printable certificate."
+    },
+    {
+      "reference_name": "Summer Bridge 6-Week Bootcamp",
+      "product_id": "com.globalmathclub.summer.bootcamp",
+      "type": "Non-Consumable",
+      "price_usd": 49.99,
+      "family_sharing": true,
+      "description": "6-week structured summer mastery track preparing rising Grade 3\u20136 students for the new school year."
+    }
+  ],
+  "b2b_institutional_licensing_notes": {
+    "apple_school_manager": "Enable Volume Purchase Program (VPP) / Custom Apps in App Store Connect so school districts can purchase bulk licenses via Apple School Manager.",
+    "guideline_3_1_3a_reader_rule": "School Site Licenses ($1,800/yr) and District Enterprise plans invoiced directly to schools/PTAs can unlock student accounts via school SSO/Class Codes without routing institutional POs through Apple IAP, provided no external purchase links are shown inside the iOS app."
+  }
+}

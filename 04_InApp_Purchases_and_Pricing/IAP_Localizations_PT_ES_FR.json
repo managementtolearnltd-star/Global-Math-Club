@@ -1,0 +1,117 @@
+{
+  "notes": "Add these in App Store Connect → Monetization → each product → Localization. Limits: display name 35 chars, description 55 chars. Subscription group display names go under the subscription group → Localization.",
+  "subscription_group_display_name": {
+    "pt-BR": "Clube Global de Matemática Pro",
+    "pt-PT": "Clube Global de Matemática Pro",
+    "es-MX": "Club Global de Matemáticas Pro",
+    "es-ES": "Club Global de Matemáticas Pro",
+    "fr-FR": "Club Mondial des Maths Pro",
+    "fr-CA": "Club Mondial des Maths Pro"
+  },
+  "products": {
+    "com.globalmathclub.pro.monthly": {
+      "pt-BR": {
+        "display_name": "Pro Prática em Casa – Mensal",
+        "description": "Desafios diários ilimitados, vídeos e até 3 perfis."
+      },
+      "pt-PT": {
+        "display_name": "Pro Prática em Casa – Mensal",
+        "description": "Desafios diários ilimitados, vídeos e até 3 perfis."
+      },
+      "es-MX": {
+        "display_name": "Pro Práctica en Casa – Mensual",
+        "description": "Retos diarios ilimitados, videos y hasta 3 perfiles."
+      },
+      "es-ES": {
+        "display_name": "Pro Práctica en Casa – Mensual",
+        "description": "Retos diarios ilimitados, vídeos y hasta 3 perfiles."
+      },
+      "fr-FR": {
+        "display_name": "Pro Entraînement Maison – Mensuel",
+        "description": "Défis quotidiens illimités, vidéos et 3 profils."
+      },
+      "fr-CA": {
+        "display_name": "Pro Entraînement Maison – Mensuel",
+        "description": "Défis quotidiens illimités, vidéos et 3 profils."
+      }
+    },
+    "com.globalmathclub.pro.annual": {
+      "pt-BR": {
+        "display_name": "Pro Prática em Casa – Anual",
+        "description": "Economize 37%: todos os métodos e as Olimpíadas."
+      },
+      "pt-PT": {
+        "display_name": "Pro Prática em Casa – Anual",
+        "description": "Poupe 37%: todos os métodos e as Olimpíadas."
+      },
+      "es-MX": {
+        "display_name": "Pro Práctica en Casa – Anual",
+        "description": "Ahorra 37 %: todos los métodos y las Olimpiadas."
+      },
+      "es-ES": {
+        "display_name": "Pro Práctica en Casa – Anual",
+        "description": "Ahorra 37 %: todos los métodos y las Olimpiadas."
+      },
+      "fr-FR": {
+        "display_name": "Pro Entraînement Maison – Annuel",
+        "description": "37 % d'économie : toutes les méthodes + Olympiades."
+      },
+      "fr-CA": {
+        "display_name": "Pro Entraînement Maison – Annuel",
+        "description": "37 % d'économie : toutes les méthodes + Olympiades."
+      }
+    },
+    "com.globalmathclub.olympiad.pass": {
+      "pt-BR": {
+        "display_name": "Passe da Olimpíada da Temporada",
+        "description": "Inscrição de 1 aluno no Revezamento e certificado."
+      },
+      "pt-PT": {
+        "display_name": "Passe da Olimpíada da Época",
+        "description": "Inscrição de 1 aluno na Estafeta e certificado."
+      },
+      "es-MX": {
+        "display_name": "Pase de la Olimpiada de Temporada",
+        "description": "Inscripción de 1 alumno al Relevo y diploma."
+      },
+      "es-ES": {
+        "display_name": "Pase de la Olimpiada de Temporada",
+        "description": "Inscripción de 1 alumno al Relevo y diploma."
+      },
+      "fr-FR": {
+        "display_name": "Pass Olympiade de la saison",
+        "description": "Inscription d'1 élève au Relais + diplôme."
+      },
+      "fr-CA": {
+        "display_name": "Pass Olympiade de la saison",
+        "description": "Inscription d'1 élève au Relais + diplôme."
+      }
+    },
+    "com.globalmathclub.summer.bootcamp": {
+      "pt-BR": {
+        "display_name": "Intensivo de Férias – 6 Semanas",
+        "description": "Trilha de 6 semanas para o novo ano letivo."
+      },
+      "pt-PT": {
+        "display_name": "Intensivo de Verão – 6 Semanas",
+        "description": "Percurso de 6 semanas para o novo ano letivo."
+      },
+      "es-MX": {
+        "display_name": "Curso de Verano – 6 Semanas",
+        "description": "Programa de 6 semanas para el nuevo curso escolar."
+      },
+      "es-ES": {
+        "display_name": "Curso de Verano – 6 Semanas",
+        "description": "Programa de 6 semanas para el nuevo curso escolar."
+      },
+      "fr-FR": {
+        "display_name": "Stage d'été – 6 semaines",
+        "description": "Parcours de 6 semaines pour préparer la rentrée."
+      },
+      "fr-CA": {
+        "display_name": "Stage d'été – 6 semaines",
+        "description": "Parcours de 6 semaines pour préparer la rentrée."
+      }
+    }
+  }
+}

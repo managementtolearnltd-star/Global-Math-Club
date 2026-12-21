@@ -6,12 +6,15 @@ name: Upload to TestFlight
 #   ASC_KEY_ID           Key ID of an App Store Connect API key with the Admin role
 #   ASC_ISSUER_ID        Issuer ID shown above the list of keys in App Store Connect
 #   ASC_KEY_P8           The full text of the downloaded AuthKey_XXXXXX.p8 file
+# It also runs when a tag starting with "testflight-" is pushed.
 on:
   workflow_dispatch:
+  push:
+    tags: ["testflight-*"]
 
 jobs:
   upload:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 60
     defaults:
       run:
@@ -23,6 +26,13 @@ jobs:
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode 26
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
 
       - name: Check that the secrets are set
         run: |

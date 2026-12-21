@@ -38,10 +38,12 @@ for pair in $LANGUAGES; do
     index="${tab%%:*}"
     name="${tab##*:}"
     xcrun simctl terminate "$SIM_ID" "$BUNDLE_ID" 2>/dev/null || true
+    # Let the close animation finish, or the next screenshot can catch a black launch frame.
+    sleep 2
     xcrun simctl launch "$SIM_ID" "$BUNDLE_ID" \
       -AppleLanguages "($lang)" -AppleLocale "$locale" \
       -gmcStartTab "$index" -gmcUnlockGrownUps YES >/dev/null
-    sleep 4
+    sleep 6
     xcrun simctl io "$SIM_ID" screenshot "$OUT_DIR/${lang}_${index}_${name}.png" >/dev/null
     echo "Saved ${lang}_${index}_${name}.png"
   done

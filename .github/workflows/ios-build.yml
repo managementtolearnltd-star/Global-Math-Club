@@ -70,27 +70,53 @@ jobs:
             -destination "generic/platform=iOS" \
             CODE_SIGNING_ALLOWED=NO
 
-      # Sizes App Store Connect accepts: iPhone 17 Pro is 1206 x 2622, iPad Pro 13-inch is 2064 x 2752.
-      - name: Take App Store screenshots in every language
-        run: |
-          IPHONE=$(../scripts/create-simulator.sh '^iPhone 1[6-9] Pro$' AppStoreiPhone)
-          IPAD=$(../scripts/create-simulator.sh '^iPad Pro 13-inch' AppStoreiPad)
-          ../scripts/simulator-screenshots.sh "$IPHONE" "$RUNNER_TEMP/screenshots/iPhone"
-          xcrun simctl shutdown "$IPHONE" || true
-          ../scripts/simulator-screenshots.sh "$IPAD" "$RUNNER_TEMP/screenshots/iPad"
-          sips -g pixelWidth -g pixelHeight "$RUNNER_TEMP"/screenshots/*/en_0_methods.png
-
-      - name: Upload screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: screenshots
-          path: ${{ runner.temp }}/screenshots
-          if-no-files-found: ignore
-
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: test-results
           path: ${{ runner.temp }}/TestResults.xcresult
+
+  # App Store screenshots run in their own jobs, one per device, so they don't hit the build's time limit.
+  # Sizes App Store Connect accepts: iPhone 17 Pro is 1206 x 2622, iPad Pro 13-inch is 2064 x 2752.
+  screenshots:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iPhone
+            pattern: '^iPhone 1[6-9] Pro$'
+          - device: iPad
+            pattern: '^iPad Pro 13-inch'
+    defaults:
+      run:
+        working-directory: App
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode 26
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+
+      - name: Install XcodeGen and generate the project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Take screenshots in every language
+        run: |
+          SIM=$(../scripts/create-simulator.sh '${{ matrix.pattern }}' AppStore${{ matrix.device }})
+          ../scripts/simulator-screenshots.sh "$SIM" "$RUNNER_TEMP/screenshots/${{ matrix.device }}"
+          sips -g pixelWidth -g pixelHeight "$RUNNER_TEMP/screenshots/${{ matrix.device }}/en_0_methods.png"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.device }}
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: ignore

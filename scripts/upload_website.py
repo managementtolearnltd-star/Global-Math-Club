@@ -25,10 +25,26 @@ def names(ftp):
         raise
 
 
+def log_in(ftp):
+    # A pasted secret often picks up a stray space or line break at either end.
+    user = os.environ["WDR_FTP_USERNAME"].strip()
+    password = os.environ["WDR_FTP_PASSWORD"].strip()
+    if user != os.environ["WDR_FTP_USERNAME"] or password != os.environ["WDR_FTP_PASSWORD"]:
+        print("Removed stray spaces or line breaks around a secret.")
+    if not user or not password:
+        sys.exit("Stopped: a secret is blank.")
+    if any(c.isspace() or not c.isascii() for c in password):
+        sys.exit("Stopped: the FTP password has a space, line break or accented character in it. Choose one without.")
+    try:
+        ftp.login(user, password)
+    except ftplib.error_perm as e:
+        sys.exit(f"Stopped: the FTP server refused the login ({str(e)[:3]}).")
+
+
 def main():
     ftp = ftplib.FTP_TLS(context=ssl.create_default_context(cafile=os.environ.get("WDR_FTP_CA")), timeout=60)
     ftp.connect(HOST, PORT)
-    ftp.login(os.environ["WDR_FTP_USERNAME"], os.environ["WDR_FTP_PASSWORD"])
+    log_in(ftp)
     ftp.prot_p()
 
     # The website lives in htdocs. The FTP user may start above it or inside it.

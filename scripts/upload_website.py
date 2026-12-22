@@ -38,6 +38,8 @@ def log_in(ftp):
     try:
         ftp.login(user, password)
     except ftplib.error_perm as e:
+        if user != FOLDER:
+            print("The username secret is not the one set up at Fasthosts for this folder.")
         sys.exit(f"Stopped: the FTP server refused the login ({str(e)[:3]}).")
 
 

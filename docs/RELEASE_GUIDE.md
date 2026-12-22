@@ -64,4 +64,4 @@ The review notes in `05_App_Review_and_Submission/` describe things this first v
 - **Parental gate**: the gate asks a multiplication question. There is no birth-year option, so remove "or enter birth year 1985".
 - **Class code `GMC2026`**: any 4 to 8 letter or number code works for joining, including `GMC2026`.
 - **Privacy labels**: this version collects no data, so answer "Data Not Collected" in App Privacy. Progress is stored only on the device, and `PrivacyInfo.xcprivacy` lists no collected data types.
-- **Support and privacy pages**: upload the three files in `website/globalmathclub/` to `www.wdr-uk.com/globalmathclub/`. The app links to `support.html` and `privacy.html` there.
+- **Support and privacy pages**: the "Publish support and privacy pages" workflow uploads the three files in `website/globalmathclub/` to `www.wdr-uk.com/globalmathclub/` whenever they change. The app links to `support.html` and `privacy.html` there.

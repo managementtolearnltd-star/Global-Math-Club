@@ -1,0 +1,46 @@
+name: Publish support and privacy pages
+
+# Uploads website/globalmathclub/ to www.wdr-uk.com/globalmathclub/ and checks that the pages load.
+# Needs two repository secrets, for an FTP user of the wdr-uk.com hosting package at Fasthosts:
+#   WDR_FTP_USERNAME
+#   WDR_FTP_PASSWORD
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "website/globalmathclub/**"
+      - "scripts/upload_website.py"
+      - ".github/workflows/website.yml"
+
+permissions:
+  contents: read
+
+concurrency: website
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload the pages
+        env:
+          WDR_FTP_USERNAME: ${{ secrets.WDR_FTP_USERNAME }}
+          WDR_FTP_PASSWORD: ${{ secrets.WDR_FTP_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$WDR_FTP_USERNAME" ] || missing="$missing WDR_FTP_USERNAME"
+          [ -n "$WDR_FTP_PASSWORD" ] || missing="$missing WDR_FTP_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing"
+            exit 1
+          fi
+          python3 scripts/upload_website.py
+
+      - name: Check that the pages load
+        run: |
+          for page in support.html privacy.html style.css; do
+            curl -fsS --retry 5 --retry-all-errors --retry-delay 5 -o /dev/null \
+              -w "%{http_code} $page\n" "https://www.wdr-uk.com/globalmathclub/$page"
+          done

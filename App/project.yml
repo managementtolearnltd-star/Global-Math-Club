@@ -2,7 +2,7 @@
 # so nobody needs to keep an Xcode project file in the repo.
 name: GlobalMathClub
 options:
-  bundleIdPrefix: com.globalmathclub
+  bundleIdPrefix: com.wdr
   deploymentTarget:
     iOS: "17.0"
   developmentLanguage: en
@@ -24,7 +24,7 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.globalmathclub.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.wdr.globalmathclub
         PRODUCT_NAME: GlobalMathClub
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Global Math Club
@@ -48,7 +48,7 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.globalmathclub.ios.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.wdr.globalmathclub.tests
 schemes:
   GlobalMathClub:
     build:

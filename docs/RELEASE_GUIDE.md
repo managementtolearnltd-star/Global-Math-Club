@@ -22,7 +22,7 @@ Apple only accepts apps signed with your Apple Developer account. The **Upload t
 ### One-time setup
 
 1. **Apple Developer Program**: you need an active membership ($99 per year).
-2. **Bundle ID**: the app uses `com.globalmathclub.ios`. If you want a different one, change `PRODUCT_BUNDLE_IDENTIFIER` in `App/project.yml` and `BUNDLE_ID` in `scripts/simulator-screenshots.sh`.
+2. **Bundle ID**: the app uses `com.wdr.globalmathclub`. If you want a different one, change `PRODUCT_BUNDLE_IDENTIFIER` in `App/project.yml` and `BUNDLE_ID` in `scripts/simulator-screenshots.sh`.
 3. **Create the app in App Store Connect** (My Apps > +, New App) with that bundle ID. If the bundle ID isn't listed, register it first at developer.apple.com > Certificates, Identifiers & Profiles > Identifiers, with the In-App Purchase capability.
 4. **Create an API key**: App Store Connect > Users and Access > Integrations > App Store Connect API > Team Keys > +. Give it the **Admin** role (needed so it can create signing certificates). Download the `.p8` file. Apple only lets you download it once.
 5. **Find your Team ID**: developer.apple.com > Account > Membership details.

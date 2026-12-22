@@ -14,7 +14,7 @@ on:
 
 jobs:
   upload:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 60
     defaults:
       run:
@@ -53,10 +53,25 @@ jobs:
       - name: Write the API key
         run: |
           KEY_PATH="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
-          printf '%s\n' "$ASC_KEY_P8" > "$KEY_PATH"
+          # Rebuild a clean PEM file whatever happened to the line breaks or spaces when it was pasted.
+          BODY=$(printf '%s' "$ASC_KEY_P8" | tr -d '\r' \
+            | sed -e 's/-----BEGIN PRIVATE KEY-----//' -e 's/-----END PRIVATE KEY-----//' \
+            | tr -d ' \n\t')
+          {
+            echo "-----BEGIN PRIVATE KEY-----"
+            printf '%s' "$BODY" | fold -w 64
+            echo
+            echo "-----END PRIVATE KEY-----"
+          } > "$KEY_PATH"
+          if ! openssl pkey -in "$KEY_PATH" -noout 2>/dev/null; then
+            echo "::error::ASC_KEY_P8 is not a valid private key (${#BODY} key characters found; a .p8 key has about 180 to 200). Paste the whole AuthKey .p8 file again."
+            exit 1
+          fi
           echo "ASC_KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
           plutil -replace teamID -string "$APPLE_TEAM_ID" ExportOptions.plist
 
+      # The archive is built unsigned. Signing a development build would need a registered
+      # iPhone, so the export step below signs it for the App Store in Apple's cloud instead.
       - name: Archive
         run: |
           set -o pipefail
@@ -66,12 +81,9 @@ jobs:
             -configuration Release \
             -destination "generic/platform=iOS" \
             -archivePath "$RUNNER_TEMP/GlobalMathClub.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$ASC_KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            CODE_SIGNING_ALLOWED=NO
 
       - name: Upload to App Store Connect
         run: |

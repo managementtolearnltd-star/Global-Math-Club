@@ -6,7 +6,7 @@ set -euo pipefail
 
 SIM_ID="$1"
 OUT_DIR="$2"
-BUNDLE_ID="com.globalmathclub.ios"
+BUNDLE_ID="com.wdr.globalmathclub"
 DERIVED="${RUNNER_TEMP:-/tmp}/gmc-derived"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 

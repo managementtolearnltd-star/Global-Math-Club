@@ -40,7 +40,7 @@ Download Global Math Club today and discover your favorite way to solve!
 
 ---
 ## 5. Support & Marketing URLs (Update before submission)
-- **Support URL (Required):** `https://globalmathclub.app/support`
-- **Marketing URL (Optional):** `https://globalmathclub.app`
-- **Privacy Policy URL (Required):** `https://globalmathclub.app/privacy`
-- **Terms of Use / EULA URL (Required for Auto-Renewable Subscriptions):** `https://globalmathclub.app/terms`
+- **Support URL (Required):** `https://www.wdr-uk.com/globalmathclub/support.html`
+- **Marketing URL (Optional):** `https://www.wdr-uk.com`
+- **Privacy Policy URL (Required):** `https://www.wdr-uk.com/globalmathclub/privacy.html`
+- **Terms of Use / EULA URL (Required for Auto-Renewable Subscriptions):** `https://www.apple.com/legal/internet-services/itunes/dev/stdeula/` (Apple's standard EULA)

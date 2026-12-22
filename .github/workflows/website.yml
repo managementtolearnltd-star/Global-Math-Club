@@ -29,8 +29,11 @@ jobs:
           WDR_FTP_USERNAME: ${{ secrets.WDR_FTP_USERNAME }}
           WDR_FTP_PASSWORD: ${{ secrets.WDR_FTP_PASSWORD }}
         run: |
-          if [ -z "$WDR_FTP_USERNAME" ] || [ -z "$WDR_FTP_PASSWORD" ]; then
-            echo "::error::Add the WDR_FTP_USERNAME and WDR_FTP_PASSWORD secrets first."
+          missing=""
+          [ -n "$WDR_FTP_USERNAME" ] || missing="$missing WDR_FTP_USERNAME"
+          [ -n "$WDR_FTP_PASSWORD" ] || missing="$missing WDR_FTP_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing"
             exit 1
           fi
           python3 scripts/upload_website.py

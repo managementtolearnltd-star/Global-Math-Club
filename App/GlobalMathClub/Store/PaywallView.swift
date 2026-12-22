@@ -93,7 +93,8 @@ struct PaywallView: View {
 }
 
 enum AppLinks {
-    static let support = URL(string: "https://globalmathclub.app/support")!
-    static let privacy = URL(string: "https://globalmathclub.app/privacy")!
-    static let terms = URL(string: "https://globalmathclub.app/terms")!
+    static let support = URL(string: "https://www.wdr-uk.com/globalmathclub/support.html")!
+    static let privacy = URL(string: "https://www.wdr-uk.com/globalmathclub/privacy.html")!
+    /// Apple's standard licence agreement (EULA), which App Store Connect uses by default.
+    static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 }

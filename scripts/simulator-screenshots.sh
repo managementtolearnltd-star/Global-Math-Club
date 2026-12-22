@@ -48,3 +48,13 @@ for pair in $LANGUAGES; do
     echo "Saved ${lang}_${index}_${name}.png"
   done
 done
+
+# The Pro screen, for the App Review screenshot of each in-app purchase.
+xcrun simctl terminate "$SIM_ID" "$BUNDLE_ID" 2>/dev/null || true
+sleep 2
+xcrun simctl launch "$SIM_ID" "$BUNDLE_ID" \
+  -AppleLanguages "(en)" -AppleLocale en_US \
+  -gmcStartTab 4 -gmcUnlockGrownUps YES -gmcOpenPaywall YES -gmcSampleProducts YES >/dev/null
+sleep 8
+xcrun simctl io "$SIM_ID" screenshot "$OUT_DIR/review_paywall.png" >/dev/null
+echo "Saved review_paywall.png"

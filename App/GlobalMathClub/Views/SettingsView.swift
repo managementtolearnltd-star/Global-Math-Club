@@ -7,6 +7,8 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @State private var confirmDelete = false
     @State private var deleted = false
+    /// `-gmcOpenPaywall YES` opens the Pro screen straight away (used by the screenshot script).
+    @State private var showPaywall = UserDefaults.standard.bool(forKey: "gmcOpenPaywall")
 
     var body: some View {
         NavigationStack {
@@ -77,6 +79,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .navigationDestination(isPresented: $showPaywall) { PaywallView() }
             .confirmationDialog("Delete all data?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete Account & Data", role: .destructive) {
                     appState.deleteAllData()

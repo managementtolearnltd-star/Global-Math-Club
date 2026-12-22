@@ -25,6 +25,8 @@ struct PaywallView: View {
 
             if store.isLoading && store.products.isEmpty {
                 Section { ProgressView() }
+            } else if store.products.isEmpty && Self.showsSampleProducts {
+                sampleProductSections
             } else if store.products.isEmpty {
                 Section {
                     Text("Purchases are not available right now. Please try again later.")
@@ -63,6 +65,38 @@ struct PaywallView: View {
         .navigationTitle("Global Math Club Pro")
         .task {
             if !store.hasLoaded { await store.load() }
+        }
+    }
+
+    /// DEBUG only: `-gmcSampleProducts YES` fills the list with the real names and prices, so the
+    /// simulator (which can't reach the App Store) can take the App Review screenshot.
+    static var showsSampleProducts: Bool {
+        #if DEBUG
+        return UserDefaults.standard.bool(forKey: "gmcSampleProducts")
+        #else
+        return false
+        #endif
+    }
+
+    @ViewBuilder private var sampleProductSections: some View {
+        Section("Subscriptions") {
+            sampleRow("Home Practice Pro Monthly", "Unlimited daily Global Method puzzles, step-by-step walkthroughs and up to 3 child profiles. 7-day free trial.", "$11.99")
+            sampleRow("Home Practice Pro Annual", "Save 37% with annual billing. Full access to Singapore, Chinese & Western visual math tracks. 14-day free trial.", "$89.99")
+        }
+        Section("One-time purchases") {
+            sampleRow("Seasonal Olympiad Pass", "Entry for one student into the upcoming International Relay, with a printable certificate.", "$12.99")
+            sampleRow("Summer Bridge 6-Week Bootcamp", "A 6-week summer mastery track for rising Grade 3 to 6 students.", "$49.99")
+        }
+    }
+
+    private func sampleRow(_ name: String, _ detail: String, _ price: String) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: name).font(.headline)
+                Text(verbatim: detail).font(.footnote).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(verbatim: price).font(.headline).foregroundStyle(Color.accentColor)
         }
     }
 
